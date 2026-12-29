@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import logo from '../../assets/media/viber_image_2026-12-26_14-25-49-070.jpg';
+import logo from '../../assets/media/route86-logo-transparent.png';
 import { useLanguage } from '../../LanguageContext';
 
 export function Header() {
@@ -23,7 +23,7 @@ export function Header() {
   }, [open]);
 
   return <header className="relative z-30 mx-auto mt-2 grid h-16 w-[calc(100%-32px)] shrink-0 grid-cols-[1fr_auto] items-center border-b border-cream/20 md:mt-4 md:h-20 md:w-[calc(100%-80px)] lg:mt-6 lg:w-[calc(100%-160px)] lg:max-w-[1440px] lg:grid-cols-[1fr_auto_1fr]">
-    <NavLink to="/" aria-label="Route86 Home" onClick={() => setOpen(false)} className="flex w-fit items-center gap-3 transition-opacity duration-200 hover:opacity-75"><img className="h-12 w-12 object-cover mix-blend-screen invert contrast-125 md:h-14 md:w-14" src={logo} alt=""/><span className="text-lg font-extrabold tracking-[.14em] text-cream md:text-xl">ROUTE<span className="text-route-red">86</span><small className="mt-1 block text-[7px] font-bold tracking-[.2em] text-route-gold md:text-[9px]">KUMANOVO • MACEDONIA</small></span></NavLink>
+    <NavLink to="/" aria-label="Route86 Home" onClick={() => setOpen(false)} className="flex w-fit items-center gap-3 transition-opacity duration-200 hover:opacity-75"><img className="h-12 w-12 object-contain invert md:h-14 md:w-14" src={logo} alt=""/><span className="text-lg font-extrabold tracking-[.14em] text-cream md:text-xl">ROUTE<span className="text-route-red">86</span><small className="mt-1 block text-[7px] font-bold tracking-[.2em] text-route-gold md:text-[9px]">KUMANOVO • MACEDONIA</small></span></NavLink>
     <nav id="primary-navigation" aria-label="Main navigation" className={`${open ? 'flex nav-enter' : 'hidden'} absolute top-full right-0 left-0 z-30 flex-col gap-5 border border-cream/20 bg-ink p-5 lg:static lg:flex lg:flex-row lg:items-center lg:gap-10 lg:border-0 lg:bg-transparent lg:p-0`}>
       {['/menu', '/our-story', '/contact'].map((path, i) => <NavLink key={path} to={path} className={({ isActive }) => `nav-link relative w-fit pb-1 text-xs font-bold uppercase tracking-[.15em] transition-colors duration-200 hover:text-route-gold ${isActive ? 'active text-route-gold' : 'text-cream'}`}>{t.nav[i]}</NavLink>)}
       <div className="flex flex-wrap gap-2 border-t border-cream/20 pt-4 lg:hidden" aria-label="Language">{(['mk', 'en', 'sr'] as const).map(l => <button type="button" key={l} aria-pressed={language === l} className={`px-3 py-2 text-[10px] font-bold transition-colors ${language === l ? 'bg-route-red text-cream' : 'text-muted hover:text-cream'}`} onClick={() => { setLanguage(l); setOpen(false); }}>{langs[l]}</button>)}</div>
