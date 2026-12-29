@@ -1,14 +1,21 @@
-# ROUTE 86 Biker Bar
+# Route86
 
-Static multi-page website for ROUTE 86 in Kumanovo.
+Four-page React, TypeScript, Vite and Tailwind CSS website for Route86 Biker Bar and Cafe in Kumanovo, Macedonia.
 
 ## Pages
-- Home: index.html
-- Menu: menu.html
-- About: about.html
-- Contact: contact.html
 
-## GitHub Pages
-Repository Settings → Pages → Deploy from a branch → main → /(root) → Save.
+- `/` — full-viewport video Home
+- `/menu` — nine-category drink menu
+- `/our-story` — original story and venue gallery
+- `/contact` — hours, Instagram and Kumanovo map
 
-The hero is an original CSS-illustrated animated scene. Confirm opening hours, menu prices and the exact street address before treating them as final business information.
+The site supports English, Macedonian and Serbian. Language selection is stored locally. Menu categories and prices come from [plan.md](./structure/plan.md). The preloading intro appears on every refresh and is skipped for reduced-motion visitors.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+Build with `npm run build`. Netlify publishes `dist/` and routes requests to the React app.
