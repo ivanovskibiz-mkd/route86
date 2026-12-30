@@ -15,7 +15,7 @@ import { categories, langIndex, type MenuItem } from '../../content';
 import { useLanguage } from '../../LanguageContext';
 
 const posters = [cafe, promotion, hotDrinks, juices, soda, water, wine, beers, spirits];
-const posterColors = ['#c34908', '#8f2426', '#53364b', '#ec9c4d', '#1f5960', '#23518e', '#650825', '#ad7628', '#2c304d'];
+const posterColors = ['#56040a', '#85020a', '#39011c', '#f9a96a', '#01383d', '#002284', '#771522', '#cf8b04', '#120a31'];
 type Slide = { category: number; kind: 'poster' | 'list'; items?: MenuItem[]; part?: number; parts?: number };
 const mobileSlides: Slide[] = categories.flatMap((category, index) => {
   const size = 4;
@@ -26,8 +26,8 @@ const mobileSlides: Slide[] = categories.flatMap((category, index) => {
 });
 
 function PriceList({ items, language }: { items: MenuItem[]; language: number }) {
-  return <div>
-    {items.map((product, index) => <div key={index} className="flex min-w-0 justify-between gap-3 border-b border-cream/15 py-2.5 text-xs leading-5 text-cream/90 md:py-3 md:text-sm">
+  return <div className={items.length >= 8 ? 'xl:columns-2 xl:gap-6' : ''}>
+    {items.map((product, index) => <div key={index} className="flex min-w-0 break-inside-avoid justify-between gap-3 border-b border-cream/15 py-2.5 text-xs leading-5 text-cream/90 md:py-3 md:text-sm">
       <span className="min-w-0">{product.names[language]}</span>
       <strong className="shrink-0 font-semibold text-route-gold">{product.price} den</strong>
     </div>)}
@@ -42,6 +42,16 @@ export function Menu() {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const slide = mobileSlides[slideIndex];
   const category = categories[slide.category];
+
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 767px)').matches) return;
+    const timers = posters.slice(1).map((source, index) => window.setTimeout(() => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = source;
+    }, 300 + index * 140));
+    return () => timers.forEach(window.clearTimeout);
+  }, []);
 
   useEffect(() => {
     const main = document.querySelector('main');
@@ -79,12 +89,8 @@ export function Menu() {
         onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); move(1); } if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); } }}
         onTouchStart={event => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
         onTouchEnd={event => { if (!touchStart.current) return; const dx = event.changedTouches[0].clientX - touchStart.current.x; const dy = event.changedTouches[0].clientY - touchStart.current.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1); touchStart.current = null; }}>
-        {slide.kind === 'poster' ? <div className="flex h-full flex-col" style={{ backgroundColor: posterColors[slide.category] }}>
-          <div className="shrink-0 bg-ink px-5 py-3">
-            <span className="text-[10px] font-bold uppercase tracking-[.18em] text-cream/90">ROUTE86 / {String(slide.category + 1).padStart(2, '0')}</span>
-            <h2 className="mt-1 font-display text-[clamp(1.4rem,6vw,2.2rem)] leading-tight text-cream">{category.names[l]}</h2>
-          </div>
-          <img src={posters[slide.category]} alt="" className="min-h-0 w-full flex-1 object-contain"/>
+        {slide.kind === 'poster' ? <div className="h-full" style={{ backgroundColor: posterColors[slide.category] }}>
+          <img src={posters[slide.category]} alt="" decoding="async" fetchPriority={slide.category === 0 ? 'high' : 'auto'} className="h-full w-full object-contain"/>
         </div> : <div className="flex h-full flex-col justify-start px-5 py-4">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[.18em] text-route-gold">ROUTE86 · {t.item}</p>
           <h2 className="mb-4 font-display text-[clamp(1.4rem,7vw,2.35rem)] leading-tight text-cream">{category.names[l]}</h2>
@@ -111,15 +117,11 @@ export function Menu() {
       <div className="mt-3 space-y-8">
         {categories.map((entry, index) => <article id={`category-${index + 1}`} key={index} className="grid min-h-[calc(100dvh-180px)] scroll-mt-20 grid-cols-2 overflow-hidden rounded-2xl border border-cream/10 bg-panel">
           <div className={`relative min-w-0 ${index % 2 ? 'order-2' : ''}`} style={{ backgroundColor: posterColors[index] }}>
-            <div className="sticky top-16 relative h-[calc(100dvh-180px)] min-h-[560px] overflow-hidden">
-              <img src={posters[index]} alt="" loading={index ? 'lazy' : 'eager'} className="h-full w-full scale-[1.04] object-cover"/>
-              <div className={`absolute inset-x-0 top-0 px-8 pb-16 pt-8 ${[0, 3, 7].includes(index) ? 'text-ink' : 'text-cream'}`}>
-                <span className="text-[10px] font-bold tracking-[.2em]">ROUTE86 / {String(index + 1).padStart(2, '0')}</span>
-                <span className="mt-2 block font-display text-[clamp(1.7rem,2.8vw,3.2rem)] leading-tight">{entry.names[l]}</span>
-              </div>
+            <div className="sticky top-16 h-[calc(100dvh-180px)] min-h-[560px] overflow-hidden">
+              <img src={posters[index]} alt="" loading={index ? 'lazy' : 'eager'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} className="h-full w-full object-cover"/>
             </div>
           </div>
-          <div className={`flex min-w-0 flex-col justify-center px-10 py-14 lg:px-16 xl:px-20 ${index % 2 ? 'order-1' : ''}`}>
+          <div className={`flex min-w-0 flex-col justify-start px-10 py-12 lg:px-16 xl:px-20 ${index % 2 ? 'order-1' : ''}`}>
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[.2em] text-route-gold">{t.item} / ROUTE86</p>
             <h2 className="mb-7 font-display text-[clamp(2.25rem,4vw,4.75rem)] leading-[1.06] text-cream">{entry.names[l]}</h2>
             <PriceList items={entry.items} language={l}/>

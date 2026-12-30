@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "social:menu": "node scripts/generate-instagram-menu.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -20,6 +21,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "latest"
   }
