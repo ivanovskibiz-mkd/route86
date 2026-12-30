@@ -1,2 +1,37 @@
-import { useState } from 'react';import { useLanguage } from '../../LanguageContext';import biker from '../../assets/media/viber_image_2026-12-26_15-09-41-940.jpg';import wall from '../../assets/media/viber_image_2026-12-26_15-10-15-296.jpg';import beer from '../../assets/media/viber_image_2026-12-26_15-09-42-054.jpg';import whiskey from '../../assets/media/viber_image_2026-12-26_15-09-42-037.jpg';
-const images=[wall,biker,beer,whiskey];export function About(){const {t}=useLanguage();const [active,setActive]=useState(0);return <section className="mx-auto grid h-full min-h-0 w-[calc(100%-32px)] grid-rows-[auto_1fr] gap-4 py-3 md:w-[calc(100%-80px)] md:gap-6 md:py-6 lg:w-[calc(100%-160px)] lg:max-w-[1440px] lg:grid-cols-[.9fr_1.1fr] lg:grid-rows-1 lg:items-center lg:gap-14 lg:py-10"><div className="min-h-0 lg:border-l-2 lg:border-route-red lg:pl-7"><p className="mb-2 text-[9px] font-bold uppercase tracking-[.26em] text-route-gold md:mb-4">{t.storyLabel}</p><h1 className="font-editorial text-5xl leading-[.92] font-semibold tracking-[-.05em] text-cream md:text-6xl lg:text-[clamp(64px,7vw,112px)]">{t.storyTitle}</h1><p className="mt-3 max-w-xl font-editorial text-base leading-snug font-medium text-cream md:mt-5 md:text-xl lg:text-2xl">{t.storyIntro}</p><div className="my-3 h-px w-16 bg-route-red md:my-6"/><p className="mb-1 text-[9px] font-bold uppercase tracking-[.2em] text-route-gold">{t.storyLabel2}</p><h2 className="font-editorial text-2xl leading-tight font-semibold text-cream md:text-4xl">{t.storyHeading}</h2><p className="mt-2 max-w-lg text-[10px] leading-relaxed text-muted md:mt-4 md:text-xs">{t.storyBody}</p></div><div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden"><div className="relative min-h-0 flex-1 overflow-hidden bg-panel"><img className="h-full w-full object-cover" src={images[active]} alt={`${t.gallery} ${active+1}`}/><span className="absolute right-3 bottom-3 bg-ink/90 px-3 py-2 text-[9px] font-bold uppercase tracking-[.2em] text-cream">{t.gallery} / 0{active+1}</span></div><div className="grid h-12 shrink-0 grid-cols-4 gap-2 md:h-16">{images.map((img,i)=><button type="button" key={img} onClick={()=>setActive(i)} aria-label={`${t.gallery} ${i+1}`} className={`overflow-hidden border-2 transition-opacity ${active===i?'border-route-red opacity-100':'border-transparent opacity-60 hover:opacity-100'}`}><img className="h-full w-full object-cover" src={img} alt=""/></button>)}</div></div></section>}
+import { useLanguage } from '../../LanguageContext';
+import biker from '../../assets/media/viber_image_2026-12-26_15-09-41-940.jpg';
+import beer from '../../assets/media/viber_image_2026-12-26_15-09-42-054.jpg';
+import whiskey from '../../assets/media/viber_image_2026-12-26_15-09-42-037.jpg';
+
+export function About() {
+  const { t } = useLanguage();
+  return <section className="mx-auto w-full max-w-[1440px] px-4 pb-14 pt-8 md:px-10 md:pt-12 lg:px-16">
+    <div className="grid items-center gap-6 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+      <div className="lg:pb-12">
+        <p className="mb-5 text-[10px] font-bold uppercase tracking-[.24em] text-route-gold">01 / ROUTE86 · KUMANOVO</p>
+        <h1 className="max-w-[720px] font-display text-[clamp(3rem,6vw,6.25rem)] leading-[1.04] tracking-[-.045em] text-cream">{t.storyTitle}</h1>
+        <p className="mt-7 max-w-xl border-l-2 border-route-red pl-5 text-base leading-relaxed text-cream md:text-xl">{t.storyIntro}</p>
+      </div>
+      <figure className="relative m-0 h-[300px] overflow-hidden sm:h-[430px] lg:h-[min(60vh,600px)]">
+        <img src={biker} alt={`${t.gallery} 1`} className="h-full w-full object-cover"/>
+        <figcaption className="absolute bottom-0 left-0 bg-ink px-4 py-3 text-[10px] font-bold uppercase tracking-[.2em] text-route-gold">{t.storyLabel}</figcaption>
+      </figure>
+    </div>
+
+    <div className="mt-12 grid items-center gap-6 lg:mt-24 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
+      <figure className="relative m-0 h-[280px] overflow-hidden sm:h-[400px] lg:h-[500px]">
+        <img src={beer} alt={`${t.gallery} 2`} className="h-full w-full object-cover" loading="lazy"/>
+        <figcaption className="absolute right-0 bottom-0 bg-ink px-4 py-3 text-[10px] font-bold uppercase tracking-[.2em] text-route-gold">02 / {t.gallery}</figcaption>
+      </figure>
+      <div className="lg:pl-4">
+        <p className="mb-5 text-[10px] font-bold uppercase tracking-[.24em] text-route-gold">{t.storyLabel2}</p>
+        <h2 className="max-w-[540px] font-display text-[clamp(2.3rem,4vw,4.75rem)] leading-[1.08] tracking-[-.04em] text-cream">{t.storyHeading}</h2>
+        <p className="mt-7 max-w-lg border-l-2 border-route-red pl-5 text-sm leading-7 text-cream/80 md:text-base">{t.storyBody}</p>
+      </div>
+    </div>
+
+    <figure className="mt-12 h-[300px] overflow-hidden lg:mt-24 lg:h-[520px]" aria-label={t.gallery}>
+      <img src={whiskey} alt={`${t.gallery} 3`} className="h-full w-full object-cover" loading="lazy"/>
+    </figure>
+  </section>;
+}
